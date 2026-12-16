@@ -1,46 +1,171 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BD REWARD</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px 15px;
+}
+.card {
+  background: #1e293b;
+  padding: 20px;
+  margin: 18px auto;
+  border-radius: 15px;
+  max-width: 400px;
+}
+h1 { color: #20d69a; }
+button {
+  background: #20d69a;
+  color: #101827;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-weight: bold;
+  margin: 8px;
+}
+#refLink {
+  background: #101827;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+</style>
 </head>
+
+<div class="card">
+  <h3>
+<div class="card" id="profile">
+  <h2>👤 My Profile</h2>
+  <p>Username: <span id="username">Guest</span></p>
+  <p>Telegram ID: <span id="userId">Not Connected</span></p>
+  <p>My Points: <span id="profilePoints">0</span></p>
+  <p>Account Status: Demo Account</p>
+</div>
+📱 Navigation</h3>
+  <button onclick="window.scrollTo(0,0)">🏠 Home</button>
+  <button onclick="document.querySelector('h2').scrollIntoView()">📝 Tasks</button>
+  <button onclick="document.getElementById('refLink').scrollIntoView()">👥 Referral</button>
+  <button onclick="alert('Profile feature coming soon!')">👤 Profile</button>
+</div>
 <body>
 
-<header>
-<h2>🎁 BD REWARD</h2>
-<p>Welcome to your reward dashboard</p>
-</header>
+<h1>🎁 BD REWARD</h1>
+<p>Welcome to BD REWARD USER
+<div class="card">
+  <h2>⭐ My Points</h2>
+  <h1 id="points">0</h1>
+</div>
 
-<section class="balance">
-<p>YOUR POINTS</p>
-<h1 id="points">0</h1>
-<small>Demo Points</small>
-</section>
+<div class="card">
+  <h2>📅 Daily Check-in</h2>
+  <button onclick="checkIn()">Check In</button>
+</div>
 
-<section class="menu">
-<h3>🎯 Daily Check-in</h3>
-<p>Collect your daily reward.</p>
-<button id="checkin">Claim +10 Points</button>
-</section>
+<div class="card">
+  <h2>📝 Daily Task</h2>
+  <p>আমাদের Demo Task সম্পন্ন করো।</p>
+  <button onclick="completeTask()">Complete Task (+5)</button>
+</div>
 
-<section class="menu">
-<h3>📋 Daily Task</h3>
-<p>Complete a demo task.</p>
-<button id="task">Complete Task +5</button>
-</section>
+<div class="card">
+  <h2>🎬 Watch Content</h2>
+  <p>আমাদের Demo Content দেখো।</p>
+  <button onclick="watchContent()">View Content</button>
+  <p id="videoMessage"></p>
+</div>
 
-<section class="menu">
-<h3>👥 Referral</h3>
-<p>Referral feature coming soon.</p>
-<button id="referral">Invite Friends</button>
-</section>
+<div class="card">
+  <h2>🎁 Admin Bonus</h2>
+  <p>Admin Bonus সম্পর্কে আপডেট এখানে দেখানো হবে।</p>
+  <p id="bonusMessage">বর্তমানে কোনো নতুন Bonus নেই।</p>
+</div>
 
-<footer>BD REWARD © 2026</footer>
+<div class="card">
+  <h2>👥 Referral System</h2>
+  <p>বন্ধুদের আমন্ত্রণ জানাও!</p>
+  <p id="refLink">Referral Link তৈরি হচ্ছে...</p>
+  <button onclick="copyReferral()">Copy Link</button>
+  <p id="message"></p>
+</div>
 
-<script src="app.js"></script>
+<script>
+let points = Number(localStorage.getItem("bd_points") || 0);
+document.getElementById("points").innerText = points;
+
+const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+
+if (tgUser) {
+  document.getElementById("username").innerText =
+    tgUser.username ? "@" + tgUser.username : tgUser.first_name;
+
+  document.getElementById("userId").innerText = tgUser.id;
+} else {
+  document.getElementById("username").innerText = "Guest";
+}
+
+document.getElementById("profilePoints").innerText = points;
+
+(function checkIn() {
+  let today = new
+function completeTask(
+function watchContent() {
+  document.getElementById("videoMessage").innerText =
+    "Demo Content Section চালু হয়েছে!";
+}
+) {
+  let today = new Date().toDateString();
+
+  if (localStorage.getItem("bd_task") === today) {
+    alert("আজকের Task ইতিমধ্যে সম্পন্ন!");
+    return;
+  }
+
+  points += 5;
+  localStorage.setItem("bd_points", points);
+  localStorage.setItem("bd_task", today);
+
+  document.getElementById("points").innerText = points;
+  alert("৫টি Demo Points যোগ হয়েছে!");
+}
+ Date().toDateString();
+
+  if (localStorage.getItem("bd_checkin") === today) {
+    alert("আজকের Check-in ইতিমধ্যে সম্পন্ন!");
+    return;
+  }
+
+  points += 10;
+  localStorage.setItem("bd_points", points);
+  localStorage.setItem("bd_checkin", today);
+  document.getElementById("points").innerText = points;
+  alert("১০ Demo Points যোগ হয়েছে!");
+}
+
+const botUsername = "bdreward1";
+const referralLink =
+  "https://t.me/" + botUsername + "?start=demo";
+
+document.getElementById("refLink").innerText = referralLink;
+
+function copyReferral() {
+  navigator.clipboard.writeText(referralLink)
+    .then(() => {
+      document.getElementById("message").innerText =
+        "Referral Link কপি হয়েছে!";
+    })
+    .catch(() => {
+      document.getElementById("message").innerText =
+        "কপি করা যায়নি। লিংকটি হাতে কপি করো।";
+    });
+}
+</script>
+
 </body>
 </html>
+
