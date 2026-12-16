@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD REWARD - Admin Panel</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #0b211a;
+  color: #f8f1dc;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.header {
+  background: linear-gradient(145deg,#174b36,#0b211a);
+  border: 1px solid #c9a64b;
+  border-radius: 18px;
+  padding: 25px 10px;
+}
+
+.header h1 {
+  color: #e7c66a;
+}
+
+.moon {
+  font-size: 45px;
+}
+
+.card {
+  background: #153d2e;
+  border: 1px solid #806b36;
+  padding: 20px;
+  margin: 17px auto;
+  border-radius: 15px;
+  max-width: 450px;
+}
+
+h2 {
+  color: #e7c66a;
+}
+
+button {
+  background: #d5ad4f;
+  color: #10281d;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+  margin: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #c9a64b;
+  border-radius: 8px;
+  background: #0b211a;
+  color: white;
+}
+
+.status {
+  color: #e7c66a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="moon">☪️ 🌙</div>
+  <h1>BD REWARD</h1>
+  <p>🕌 ADMIN DASHBOARD</p>
+  <p>আসসালামু আলাইকুম, Admin</p>
+</div>
+
+<div class="card">
+  <h2>📊 Dashboard Overview</h2>
+  <p>মোট ইউজার: <strong>0</strong></p>
+  <p>মোট Demo Points: <strong>0</strong></p>
+  <p class="status">System Status: Demo Mode</p>
+</div>
+
+<div class="card">
+  <h2>👥 User Management</h2>
+  <input type="text" placeholder="Telegram User ID">
+  <button onclick="alert('Demo: User Search')">
+    Search User
+  </button>
+</div>
+
+<div class="card">
+  <h2>🎁 Admin Bonus</h2>
+  <input type="text" placeholder="Telegram User ID">
+  <input type="number" placeholder="Demo Bonus Points">
+  <button onclick="alert('Demo: Bonus form only. No points awarded.')">
+    Add Demo Bonus
+  </button>
+</div>
+
+<div class="card">
+  <h2>📝 Task Management</h2>
+  <input type="text" placeholder="Task Name">
+  <input type="text" placeholder="Task Description">
+  <button onclick="alert('Demo: Task form only.')">
+    Create Task
+  </button>
+</div>
+
+<div class="card">
+  <h2>👥 Referral Report</h2>
+  <p>Referral Report: Backend সংযুক্ত হলে দেখা যাবে।</p>
+</div>
+
+<div class="card">
+  <h2>⚙️ System Settings</h2>
+  <p>Backend: Not Connected</p>
+  <p>Admin Authentication: Not Connected</p>
+</div>
+
+<footer>
+  <p>© 2026 BD REWARD Admin Panel</p>
+</footer>
+
+</body>
+</html>
