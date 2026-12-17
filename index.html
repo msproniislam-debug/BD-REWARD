@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>BD REWARD</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
@@ -108,329 +111,839 @@ button:active:not(:disabled) {
   font-size: 13px;
   border: 1px dashed #806b36;
 }
+
+.status {
+  font-size: 13px;
+  color: #e7c66a;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: #ff8b8b;
+}
+
+.success {
+  color: #8df0a5;
+}
 </style>
 </head>
 
 <body>
 
-<!-- Islamic Header -->
+<!-- HEADER -->
+
 <div class="header">
   <div class="moon">☪️ 🌙 ✨</div>
+
   <h1>BD REWARD💲</h1>
+
   <p>আসসালামু আলাইকুম</p>
   <p>আলোর পথে, ভালো কাজের সাথে</p>
 </div>
 
-<!-- Navigation -->
+<!-- NAVIGATION -->
+
 <div class="card nav-card">
+
   <h3>📱 Navigation</h3>
+
   <button onclick="goTo('home')">🏠 Home</button>
+
   <button onclick="goTo('tasks')">📝 Tasks</button>
+
   <button onclick="goTo('referral')">👥 Referral</button>
+
   <button onclick="goTo('profile')">👤 Profile</button>
+
 </div>
 
-<!-- Home -->
+<!-- HOME -->
+
 <div id="home">
+
   <h2>🎁 BD REWARD</h2>
+
   <p id="welcomeText">লোড হচ্ছে...</p>
+
 </div>
 
-<!-- Profile -->
+<!-- PROFILE -->
+
 <div class="card" id="profile">
+
   <h2>👤 My Profile</h2>
+
   <p>Username: <span id="username">Guest</span></p>
+
   <p>Telegram ID: <span id="userId">Not Connected</span></p>
+
   <p>My Points: <span id="profilePoints">0</span></p>
+
   <p>Total Referrals: <span id="refCount">0</span></p>
+
   <p>Status: <span id="accStatus">Connecting...</span></p>
+
 </div>
 
-<!-- Points -->
+<!-- POINTS -->
+
 <div class="card">
+
   <h2>⭐ My Points</h2>
+
   <div class="points" id="points">0</div>
+
 </div>
 
-<!-- Check-in -->
+<!-- CHECK IN -->
+
 <div class="card">
+
   <h2>📅 Daily Check-in</h2>
+
   <p>প্রতিদিন অ্যাপে এসে Points সংগ্রহ করো।</p>
-  <button id="checkinBtn" onclick="checkIn()">Check In (+10)</button>
+
+  <button id="checkinBtn" onclick="checkIn()" disabled>
+    Check In (+10)
+  </button>
+
 </div>
 
-<!-- Task -->
+<!-- TASK -->
+
 <div class="card" id="tasks">
+
   <h2>📝 Daily Task</h2>
+
   <p>আমাদের Daily Task সম্পন্ন করো।</p>
-  <button id="taskBtn" onclick="completeTask()">Complete Task (+5)</button>
+
+  <button id="taskBtn" onclick="completeTask()" disabled>
+    Complete Task (+5)
+  </button>
+
 </div>
 
-<!-- Content -->
+<!-- CONTENT -->
+
 <div class="card">
+
   <h2>🎬 Watch Content</h2>
+
   <p>আমাদের শিক্ষামূলক ও ভালো Content দেখো।</p>
-  <button onclick="watchContent()">View Content (+2)</button>
+
+  <button id="contentBtn" onclick="watchContent()" disabled>
+    View Content (+2)
+  </button>
+
   <p id="videoMessage"></p>
+
 </div>
 
-<!-- Admin Bonus -->
+<!-- ADMIN BONUS -->
+
 <div class="card">
+
   <h2>🎁 Admin Notice / Bonus</h2>
+
   <p id="bonusMessage">বর্তমানে কোনো নতুন নোটিশ নেই।</p>
+
 </div>
 
-<!-- Referral -->
+<!-- REFERRAL -->
+
 <div class="card" id="referral">
+
   <h2>👥 Referral System</h2>
+
   <p>প্রতি সফল রেফারে পাবে +20 Points!</p>
+
   <p id="refLink">Referral Link তৈরি হচ্ছে...</p>
+
   <button onclick="copyReferral()">Copy Link</button>
+
   <p id="message"></p>
+
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-  import { getFirestore, doc, getDoc, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-  // ==========================================
-  // ধাপ ১: নিচে আপনার আসল Firebase Config বসান
-  // =========================================
-  
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  increment
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+
+// =====================================
+// FIREBASE CONFIG
+// =====================================
+
 const firebaseConfig = {
+
   apiKey: "AIzaSyD-k4HFi3Jk9NaZ3GBHcvG4Cu2ugjZe0eQ",
+
   authDomain: "bd-reward-5478b.firebaseapp.com",
+
   projectId: "bd-reward-5478b",
+
   storageBucket: "bd-reward-5478b.firebasestorage.app",
+
   messagingSenderId: "256444996822",
+
   appId: "1:256444996822:web:15664acad621d0e4cdfd77",
+
   measurementId: "G-VMD98H3CNP"
+
 };
 
-  // ==========================================
-  // ধাপ ২: আপনার টেলিগ্রাম বটের ইউজারনেম দিন (@ ছাড়া)
-  // ==========================================
-  const botUsername = "BDReward1bot"; 
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+// =====================================
+// TELEGRAM BOT
+// =====================================
 
-  let userData = {
-    points: 0,
-    lastCheckIn: "",
-    lastTask: "",
-    referrals: 0,
-    referredBy: null
-  };
+const botUsername = "BDReward1bot";
 
- const tg = window.Telegram?.WebApp;
 
-alert(
-  "Telegram WebApp: " + (tg ? "পাওয়া গেছে" : "পাওয়া যায়নি") +
-  "\nInitData: " + (tg?.initData ? "পাওয়া গেছে" : "পাওয়া যায়নি")
-);
+// =====================================
+// BACKEND URL
+// =====================================
+
+const backendURL =
+"https://bd-reward-backend.onrender.com";
+
+
+// =====================================
+// INITIALIZE FIREBASE
+// =====================================
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+
+// =====================================
+// TELEGRAM WEB APP
+// =====================================
+
+const tg = window.Telegram?.WebApp;
 
 let tgUser = null;
 
-if (tg && tg.initData) {
+let userData = {
+
+  points: 0,
+
+  lastCheckIn: "",
+
+  lastTask: "",
+
+  referrals: 0,
+
+  referredBy: null
+
+};
+
+let currentUserId = null;
+
+let referralLink = "";
+
+let isAuthenticated = false;
+
+
+// =====================================
+// ELEMENTS
+// =====================================
+
+const $ = (id) => document.getElementById(id);
+
+
+// =====================================
+// STATUS
+// =====================================
+
+function setStatus(text, type = "") {
+
+  $("accStatus").innerText = text;
+
+  $("accStatus").className = type;
+
+}
+
+
+// =====================================
+// TELEGRAM AUTHENTICATION
+// =====================================
+
+async function authenticateTelegram() {
+
+  if (!tg || !tg.initData) {
+
+    setStatus(
+      "Telegram থেকে অ্যাপটি Open করো",
+      "error"
+    );
+
+    $("welcomeText").innerText =
+      "Telegram Mini App থেকে প্রবেশ করো।";
+
+    return false;
+
+  }
+
+  tg.ready();
+
+  tg.expand();
+
+  setStatus("Connecting to Backend...");
+
   try {
-  document.getElementById("accStatus").innerText =
-  "Connecting to Backend...";  
+
     const response = await fetch(
-      "https://bd-reward-backend.onrender.com/auth/telegram",
+      backendURL + "/auth/telegram",
       {
+
         method: "POST",
+
         headers: {
+
           "Content-Type": "application/json"
+
         },
+
         body: JSON.stringify({
+
           initData: tg.initData
+
         })
+
       }
     );
 
     const result = await response.json();
 
-    if (response.ok && result.success) {
-      tgUser = result.user;
-    } else {
-    document.getElementById("accStatus").innerText =
-  "Verification Failed: " + (result.message || response.status);
+    if (!response.ok || !result.success || !result.user) {
+
+      console.error("Telegram Auth Error:", result);
+
+      setStatus(
+        "Verification Failed: " +
+        (result.message || response.status),
+        "error"
+      );
+
+      return false;
+
     }
-  } catch (error) {
+
+    tgUser = result.user;
+
+    currentUserId = String(tgUser.id);
+
+    isAuthenticated = true;
+
+    setStatus("Telegram Verified Successfully", "success");
+
+    return true;
+
+  }
+
+  catch (error) {
+
     console.error("Authentication Error:", error);
-    document.getElementById("accStatus").innerText =
-      "Server Connection Failed";
+
+    setStatus(
+      "Server Connection Failed",
+      "error"
+    );
+
+    return false;
+
   }
+
 }
-  const startParam = tg?.initDataUnsafe?.start_param; // রেফারার আইডি ধরার জন্য
 
-  if (tg) {
-    tg.ready();
-    tg.expand();
+
+// =====================================
+// USER INFORMATION
+// =====================================
+
+function showUserInfo() {
+
+  const displayName = tgUser.username
+    ? "@" + tgUser.username
+    : (tgUser.first_name || "Telegram User");
+
+  $("username").innerText = displayName;
+
+  $("userId").innerText = currentUserId;
+
+  $("welcomeText").innerText =
+    "স্বাগতম, " + displayName + "!";
+
+  referralLink =
+    "https://t.me/" +
+    botUsername +
+    "?startapp=" +
+    currentUserId;
+
+  $("refLink").innerText = referralLink;
+
+}
+
+
+// =====================================
+// LOAD USER DATA
+// =====================================
+
+async function initUser() {
+
+  if (!isAuthenticated) {
+
+    $("checkinBtn").disabled = true;
+
+    $("taskBtn").disabled = true;
+
+    $("contentBtn").disabled = true;
+
+    return;
+
   }
 
-  const currentUserId = tgUser ? String(tgUser.id) : "guest_user";
-  alert(
-  tgUser
-    ? "Telegram Verification SUCCESS!\nUser ID: " + tgUser.id
-    : "Telegram Verification FAILED!"
-);
-  const displayName = tgUser ? (tgUser.username ? "@" + tgUser.username : tgUser.first_name) : "Guest";
+  try {
 
-  document.getElementById("username").innerText = displayName;
-  document.getElementById("userId").innerText = currentUserId;
-  document.getElementById("welcomeText").innerText = `স্বাগতম, ${displayName}!`;
+    const userRef = doc(
+      db,
+      "users",
+      currentUserId
+    );
 
-  // সঠিক রেফারেল লিংক (স্ল্যাশসহ)
-  const referralLink = `https://t.me/${botUsername}?startapp=${currentUserId}`;
-  document.getElementById("refLink").innerText = referralLink;
+    const userSnap = await getDoc(userRef);
 
-  // ডাটাবেস থেকে ইউজার লোড ও নতুন ইউজার তৈরি
-  async function initUser() {
-    if (currentUserId === "guest_user") {
-      document.getElementById("accStatus").innerText = "Browser Preview (Open in Telegram)";
-      userData.points = Number(localStorage.getItem("bd_points") || 0);
-      updateUI();
-      return;
+    if (userSnap.exists()) {
+
+      userData = userSnap.data();
+
+      userData.points = Number(userData.points || 0);
+
+      userData.referrals = Number(userData.referrals || 0);
+
+      setStatus(
+        "Active (Synced)",
+        "success"
+      );
+
     }
 
-    try {
-      const userRef = doc(db, "users", currentUserId);
-      const userSnap = await getDoc(userRef);
+    else {
 
-      if (userSnap.exists()) {
-        userData = userSnap.data();
-        document.getElementById("accStatus").innerText = "Active (Synced)";
-      } else {
-        // নতুন ইউজার তৈরি
-        const validReferrer = (startParam && startParam !== currentUserId) ? startParam : null;
-        
-        userData = {
-          username: displayName,
-          points: 0,
-          lastCheckIn: "",
-          lastTask: "",
-          referrals: 0,
-          referredBy: validReferrer,
-          joinedAt: new Date().toISOString()
-        };
+      const startParam =
+        tg.initDataUnsafe?.start_param || null;
 
-        await setDoc(userRef, userData);
-        document.getElementById("accStatus").innerText = "New Account Created";
+      const validReferrer =
+        startParam &&
+        startParam !== currentUserId
+          ? String(startParam)
+          : null;
 
-        // যদি কেউ রেফার করে থাকে তবে রেফারারকে +২০ পয়েন্ট দেওয়া
-        if (validReferrer) {
-          const referrerRef = doc(db, "users", validReferrer);
-          const referrerSnap = await getDoc(referrerRef);
-          if (referrerSnap.exists()) {
-            await updateDoc(referrerRef, {
-              points: increment(20),
-              referrals: increment(1)
-            });
-          }
-        }
+      userData = {
+
+        username: tgUser.username || tgUser.first_name || "User",
+
+        points: 0,
+
+        lastCheckIn: "",
+
+        lastTask: "",
+
+        referrals: 0,
+
+        referredBy: validReferrer,
+
+        joinedAt: new Date().toISOString()
+
+      };
+
+      await setDoc(userRef, userData);
+
+      setStatus(
+        "New Account Created",
+        "success"
+      );
+
+      // Referral credit is handled here only for prototype testing.
+      // Production referral rewards must be verified by the backend.
+
+    }
+
+
+    // ADMIN NOTICE
+
+    const noticeSnap = await getDoc(
+      doc(db, "settings", "notice")
+    );
+
+    if (
+      noticeSnap.exists() &&
+      noticeSnap.data().text
+    ) {
+
+      $("bonusMessage").innerText =
+        noticeSnap.data().text;
+
+    }
+
+    updateUI();
+
+    $("checkinBtn").disabled =
+      userData.lastCheckIn === getToday();
+
+    $("taskBtn").disabled =
+      userData.lastTask === getToday();
+
+    $("contentBtn").disabled = false;
+
+  }
+
+  catch (error) {
+
+    console.error("Firebase Error:", error);
+
+    setStatus(
+      "Firebase Error: " + error.message,
+      "error"
+    );
+
+  }
+
+}
+
+
+// =====================================
+// TODAY DATE
+// =====================================
+
+function getToday() {
+
+  return new Date().toLocaleDateString("en-CA");
+
+}
+
+
+// =====================================
+// UPDATE UI
+// =====================================
+
+function updateUI() {
+
+  $("points").innerText = userData.points;
+
+  $("profilePoints").innerText = userData.points;
+
+  $("refCount").innerText =
+    userData.referrals || 0;
+
+
+  if (userData.lastCheckIn === getToday()) {
+
+    $("checkinBtn").innerText =
+      "Checked In Today ✅";
+
+    $("checkinBtn").disabled = true;
+
+  }
+
+  else {
+
+    $("checkinBtn").innerText =
+      "Check In (+10)";
+
+  }
+
+
+  if (userData.lastTask === getToday()) {
+
+    $("taskBtn").innerText =
+      "Task Completed ✅";
+
+    $("taskBtn").disabled = true;
+
+  }
+
+  else {
+
+    $("taskBtn").innerText =
+      "Complete Task (+5)";
+
+  }
+
+}
+
+
+// =====================================
+// NAVIGATION
+// =====================================
+
+window.goTo = function(section) {
+
+  $(section).scrollIntoView({
+
+    behavior: "smooth"
+
+  });
+
+};
+
+
+// =====================================
+// DAILY CHECK IN
+// =====================================
+
+window.checkIn = async function() {
+
+  if (!isAuthenticated) return;
+
+  const today = getToday();
+
+  if (userData.lastCheckIn === today) {
+
+    return;
+
+  }
+
+  const btn = $("checkinBtn");
+
+  btn.disabled = true;
+
+  try {
+
+    await updateDoc(
+      doc(db, "users", currentUserId),
+      {
+
+        points: increment(10),
+
+        lastCheckIn: today
+
       }
-
-      // অ্যাডমিন নোটিশ লোড করা (যদি থাকে)
-      const noticeSnap = await getDoc(doc(db, "settings", "notice"));
-      if (noticeSnap.exists() && noticeSnap.data().text) {
-        document.getElementById("bonusMessage").innerText = noticeSnap.data().text;
-      }
-
-      updateUI();
-    } catch (error) {
-      console.error(error);
-      document.getElementById("accStatus").innerText = "Firebase Config Error!";
-    }
-  }
-
-  function updateUI() {
-    document.getElementById("points").innerText = userData.points;
-    document.getElementById("profilePoints").innerText = userData.points;
-    document.getElementById("refCount").innerText = userData.referrals || 0;
-
-    const today = new Date().toDateString();
-    if (userData.lastCheckIn === today) {
-      const btn = document.getElementById("checkinBtn");
-      btn.innerText = "Checked In Today ✅";
-      btn.disabled = true;
-    }
-    if (userData.lastTask === today) {
-      const btn = document.getElementById("taskBtn");
-      btn.innerText = "Task Completed ✅";
-      btn.disabled = true;
-    }
-  }
-
-  window.goTo = function(section) {
-    document.getElementById(section).scrollIntoView({ behavior: "smooth" });
-  };
-
-  window.checkIn = async function() {
-    const today = new Date().toDateString();
-    if (userData.lastCheckIn === today) return;
+    );
 
     userData.points += 10;
+
     userData.lastCheckIn = today;
+
     updateUI();
 
-    if (currentUserId !== "guest_user") {
-      await updateDoc(doc(db, "users", currentUserId), {
-        points: increment(10),
-        lastCheckIn: today
-      });
-    } else {
-      localStorage.setItem("bd_points", userData.points);
-    }
-    tg?.showAlert("অভিনন্দন! ১০ Points যোগ হয়েছে!");
-  };
+    tg.showAlert(
+      "অভিনন্দন! ১০ Points যোগ হয়েছে!"
+    );
 
-  window.completeTask = async function() {
-    const today = new Date().toDateString();
-    if (userData.lastTask === today) return;
+  }
+
+  catch (error) {
+
+    console.error(error);
+
+    tg.showAlert(
+      "Points যোগ করা যায়নি। আবার চেষ্টা করো।"
+    );
+
+    btn.disabled = false;
+
+  }
+
+};
+
+
+// =====================================
+// DAILY TASK
+// =====================================
+
+window.completeTask = async function() {
+
+  if (!isAuthenticated) return;
+
+  const today = getToday();
+
+  if (userData.lastTask === today) return;
+
+  const btn = $("taskBtn");
+
+  btn.disabled = true;
+
+  try {
+
+    await updateDoc(
+      doc(db, "users", currentUserId),
+      {
+
+        points: increment(5),
+
+        lastTask: today
+
+      }
+    );
 
     userData.points += 5;
+
     userData.lastTask = today;
+
     updateUI();
 
-    if (currentUserId !== "guest_user") {
-      await updateDoc(doc(db, "users", currentUserId), {
-        points: increment(5),
-        lastTask: today
-      });
-    } else {
-      localStorage.setItem("bd_points", userData.points);
-    }
-    tg?.showAlert("দারুণ! ৫টি Points যোগ হয়েছে!");
-  };
+    tg.showAlert(
+      "দারুণ! ৫টি Points যোগ হয়েছে!"
+    );
 
-  window.watchContent = async function() {
-    document.getElementById("videoMessage").innerText = "Content দেখা সম্পন্ন হয়েছে! +2 Points";
-    userData.points += 2;
-    updateUI();
+  }
 
-    if (currentUserId !== "guest_user") {
-      await updateDoc(doc(db, "users", currentUserId), {
+  catch (error) {
+
+    console.error(error);
+
+    tg.showAlert(
+      "Task সম্পন্ন করা যায়নি।"
+    );
+
+    btn.disabled = false;
+
+  }
+
+};
+
+
+// =====================================
+// WATCH CONTENT
+// =====================================
+
+window.watchContent = async function() {
+
+  if (!isAuthenticated) return;
+
+  const btn = $("contentBtn");
+
+  btn.disabled = true;
+
+  try {
+
+    await updateDoc(
+      doc(db, "users", currentUserId),
+      {
+
         points: increment(2)
-      });
-    }
-  };
 
-  window.copyReferral = function() {
-    const link = document.getElementById("refLink").innerText;
-    navigator.clipboard.writeText(link).then(() => {
-      document.getElementById("message").innerText = "✅ Referral Link কপি হয়েছে!";
-    }).catch(() => {
-      document.getElementById("message").innerText = "❌ কপি করা যায়নি।";
-    });
-  };
+      }
+    );
 
-  initUser();
+    userData.points += 2;
+
+    updateUI();
+
+    $("videoMessage").innerText =
+      "Content দেখা সম্পন্ন হয়েছে! +2 Points";
+
+    tg.showAlert(
+      "২ Points যোগ হয়েছে!"
+    );
+
+  }
+
+  catch (error) {
+
+    console.error(error);
+
+    $("videoMessage").innerText =
+      "Points যোগ করা যায়নি।";
+
+  }
+
+  finally {
+
+    btn.disabled = false;
+
+  }
+
+};
+
+
+// =====================================
+// COPY REFERRAL
+// =====================================
+
+window.copyReferral = async function() {
+
+  if (!referralLink) {
+
+    $("message").innerText =
+      "Referral Link তৈরি হয়নি!";
+
+    return;
+
+  }
+
+  try {
+
+    await navigator.clipboard.writeText(
+      referralLink
+    );
+
+    $("message").innerText =
+      "✅ Referral Link কপি হয়েছে!";
+
+  }
+
+  catch (error) {
+
+    $("message").innerText =
+      "❌ কপি করা যায়নি।";
+
+  }
+
+};
+
+
+// =====================================
+// START APPLICATION
+// =====================================
+
+async function startApp() {
+
+  if (tg) {
+
+    tg.ready();
+
+    tg.expand();
+
+  }
+
+  const authenticated =
+    await authenticateTelegram();
+
+  if (!authenticated) {
+
+    return;
+
+  }
+
+  showUserInfo();
+
+  await initUser();
+
+}
+
+
+// =====================================
+// RUN
+// =====================================
+
+startApp();
+
 </script>
+
 </body>
 </html>
-
-  
-
