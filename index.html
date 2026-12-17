@@ -235,6 +235,8 @@ let tgUser = null;
 
 if (tg && tg.initData) {
   try {
+  document.getElementById("accStatus").innerText =
+  "Connecting to Backend...";  
     const response = await fetch(
       "https://bd-reward-backend.onrender.com/auth/telegram",
       {
