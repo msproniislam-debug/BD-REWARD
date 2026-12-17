@@ -111,7 +111,9 @@ app.get("/firebase-test", async (req, res) => {
       success: false,
       message: "Firebase connection failed"
     });app.post("/auth/telegram", async (req, res) => {
-  try {
+  console.log("Telegram Auth Request Received");
+console.log("InitData Exists:", !!req.body?.initData);
+      try {
     const initData = req.body?.initData;
 
     const userData = verifyTelegramWebAppData(initData);
