@@ -89,7 +89,47 @@ app.get("/firebase-test", async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Firebase connection failed"
+    });app.post("/auth/telegram", async (req, res) => {
+  try {
+    const initData = req.body?.initData;
+
+    const userData = verifyTelegramWebAppData(initData);
+
+    if (!userData) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid Telegram authentication"
+      });
+    }
+
+    const user = JSON.parse(userData);
+
+    if (!user.id) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid Telegram user"
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Telegram authentication successful",
+      user: {
+        id: user.id,
+        first_name: user.first_name || "",
+        username: user.username || ""
+      }
     });
+
+  } catch (error) {
+    console.error("Telegram Auth Error:", error);
+
+    res.status(400).json({
+      success: false,
+      message: "Authentication failed"
+    });
+  }
+});
   }
 });
 app.listen(process.env.PORT || 3000, "0.0.0.0", () => {
