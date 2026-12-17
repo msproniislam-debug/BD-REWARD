@@ -33,7 +33,26 @@ app.get("/health", (req, res) => {
     project: "BD REWARD"
   });
 });
+app.get("/firebase-test", async (req, res) => {
+  try {
+    await db.collection("connection_test").add({
+      message: "BD REWARD Firebase Connected",
+      createdAt: admin.firestore.FieldValue.serverTimestamp()
+    });
 
+    res.json({
+      success: true,
+      message: "Firebase Firestore Connected!"
+    });
+  } catch (error) {
+    console.error("Firebase Error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Firebase connection failed"
+    });
+  }
+});
 app.listen(process.env.PORT || 3000, "0.0.0.0", () => {
   console.log("BD REWARD Backend is running");
 });
