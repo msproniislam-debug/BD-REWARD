@@ -224,8 +224,14 @@ const firebaseConfig = {
     referredBy: null
   };
 
-  const tg = window.Telegram?.WebApp;
- let tgUser = null;
+ const tg = window.Telegram?.WebApp;
+
+alert(
+  "Telegram WebApp: " + (tg ? "পাওয়া গেছে" : "পাওয়া যায়নি") +
+  "\nInitData: " + (tg?.initData ? "পাওয়া গেছে" : "পাওয়া যায়নি")
+);
+
+let tgUser = null;
 
 if (tg && tg.initData) {
   try {
