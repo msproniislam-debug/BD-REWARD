@@ -253,8 +253,8 @@ if (tg && tg.initData) {
     if (response.ok && result.success) {
       tgUser = result.user;
     } else {
-      document.getElementById("accStatus").innerText =
-        "Telegram Verification Failed";
+    document.getElementById("accStatus").innerText =
+  "Verification Failed: " + (result.message || response.status);
     }
   } catch (error) {
     console.error("Authentication Error:", error);
