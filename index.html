@@ -270,6 +270,11 @@ if (tg && tg.initData) {
   }
 
   const currentUserId = tgUser ? String(tgUser.id) : "guest_user";
+  alert(
+  tgUser
+    ? "Telegram Verification SUCCESS!\nUser ID: " + tgUser.id
+    : "Telegram Verification FAILED!"
+);
   const displayName = tgUser ? (tgUser.username ? "@" + tgUser.username : tgUser.first_name) : "Guest";
 
   document.getElementById("username").innerText = displayName;
