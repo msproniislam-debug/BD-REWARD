@@ -320,23 +320,20 @@ app.post("/auth/telegram", async (req, res) => {
       user.id
     );
 
-    return res.json({
+    const customToken = await admin.auth().createCustomToken(
+  String(user.id)
+);
 
-      success: true,
-
-      message: "Telegram authentication successful",
-
-      user: {
-
-        id: user.id,
-
-        first_name: user.first_name || "",
-
-        username: user.username || ""
-
-      }
-
-    });
+return res.json({
+  success: true,
+  message: "Telegram authentication successful",
+  customToken: customToken,
+  user: {
+    id: user.id,
+    first_name: user.first_name || "",
+    username: user.username || ""
+  }
+});
 
   } catch (error) {
 
